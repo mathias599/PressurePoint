@@ -106,12 +106,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Wolf
   unitName: Wolf
-  occupiedTile: {fileID: 0}
   faction: 1
   maxHealth: 9
-  currentHealth: 0
   attackDamage: 5
   moveRange: 3
   moveSpeed: 4
-  isMoving: 0
   animator: {fileID: 0}
+  attackTrigger: AttackLeft
+  currentHealth: 0
+  occupiedTile: {fileID: 0}
+  isMoving: 0
+  pathSearchLimit: 100
