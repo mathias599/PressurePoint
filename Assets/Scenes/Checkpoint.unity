@@ -404,11 +404,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e7b2c91a8d34f0b9c6e15a2f3d7b860, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthBar
-  slider: {fileID: 548960872}
-  target: {fileID: 0}
   followEnemy: 0
+  target: {fileID: 0}
+  slider: {fileID: 548960872}
   heightAboveUnit: 0.7
-  damageWithH: 0
+  enableTestDamage: 0
+  testDamageKey: 37
+  testDamageAmount: 10
 --- !u!1 &568817115
 GameObject:
   m_ObjectHideFlags: 0
@@ -875,9 +877,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GridManager
   width: 18
   height: 10
+  mountainChance: 0.16666667
   grassTile: {fileID: 6679019012732927749, guid: 1a07da5c827a89647b408507b716b8bf, type: 3}
   mountainTile: {fileID: 4301402652034993833, guid: 89debd105b69b2f47b8e79a83c5229a8, type: 3}
   cam: {fileID: 1024230518}
+  cameraZ: -10
 --- !u!4 &1016631189
 Transform:
   m_ObjectHideFlags: 0
@@ -1082,11 +1086,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e7b2c91a8d34f0b9c6e15a2f3d7b860, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthBar
-  slider: {fileID: 1185330337}
-  target: {fileID: 0}
   followEnemy: 1
+  target: {fileID: 0}
+  slider: {fileID: 1185330337}
   heightAboveUnit: 0.7
-  damageWithH: 0
+  enableTestDamage: 0
+  testDamageKey: 37
+  testDamageAmount: 3
 --- !u!114 &1185330337
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1471,13 +1477,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: deb49f301cc8c334db3ab36979f181be, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnitManager
+  heroCount: 1
+  enemyCount: 1
+  enemyActionDelay: 0.5
+  bowKey: 16
+  heroes: []
+  enemies: []
   selectedHero: {fileID: 0}
   drawnPath: []
   isDrawingPath: 0
   isAiming: 0
-  heroes: []
-  enemies: []
-  enemyActionDelay: 0.5
 --- !u!4 &1386278304
 Transform:
   m_ObjectHideFlags: 0
@@ -1879,6 +1888,7 @@ MonoBehaviour:
   tileObject: {fileID: 2031263648}
   tileUnitObject: {fileID: 1885178284}
   arrowText: {fileID: 1500000003}
+  arrowTextPrefix: 'Pijlen: '
 --- !u!1 &1848712697
 GameObject:
   m_ObjectHideFlags: 0

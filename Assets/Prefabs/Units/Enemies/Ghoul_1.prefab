@@ -108,9 +108,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Enemy1
   unitName: Ghoul
   faction: 1
-  maxHealth: 9
+  maxHealth: 12
   attackDamage: 3
-  moveRange: 3
+  moveRange: 2
   moveSpeed: 4
   animator: {fileID: 0}
   attackTrigger: 
