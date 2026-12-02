@@ -14,7 +14,7 @@ public class GameManager : MonoBehaviour // Beheert de spelstatus: welke fase va
         Instance = this; // Slaat deze GameManager op als de globale Instance.
     }
 
-    private void Start() // Wordt automatisch één keer uitgevoerd vlak voor de eerste frame.
+    public void StartGame() // Start het spel. Wordt aangeroepen door MainMenu als de speler op START GAME klikt.
     {
         ChangeState(GameState.GenerateGrid); // Het spel begint met het aanmaken van het speelveld.
     }

@@ -1,14 +1,19 @@
 using UnityEngine; // Geeft toegang tot Unity-functionaliteiten zoals MonoBehaviour en Application.
-using UnityEngine.SceneManagement; // Nodig om van scene te wisselen.
 
-public class MainMenu : MonoBehaviour // Regelt de knoppen van het menuscherm.
+public class MainMenu : MonoBehaviour // Regelt de knoppen van het menuscherm in de scene Checkpoint.
 {
-    [Tooltip("Naam van de scene die START GAME opent. Moet in de Scene List van Build Profiles staan.")]
-    [SerializeField] private string gameScene = "Checkpoint";
+    [Tooltip("De Canvas met het hele menu. Wordt verborgen als het spel begint.")]
+    [SerializeField] private GameObject menuCanvas;
 
-    public void StartGame() // START GAME: opent de spelscene.
+    private void Awake() // Wordt automatisch uitgevoerd wanneer het GameObject wordt geladen.
     {
-        SceneManager.LoadScene(gameScene);
+        menuCanvas.SetActive(true); // Toont het menu, ook als je het in de editor verborgen had.
+    }
+
+    public void StartGame() // START GAME: verbergt het menu en start het spel.
+    {
+        menuCanvas.SetActive(false);
+        GameManager.Instance.StartGame();
     }
 
     public void QuitGame() // AFSLUITEN: sluit het spel af.
