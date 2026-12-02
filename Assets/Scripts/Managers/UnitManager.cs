@@ -43,8 +43,21 @@ public class UnitManager : MonoBehaviour
 
     private void Update() // Wordt elke frame uitgevoerd.
     {
-        if (Keyboard.current[bowKey].wasPressedThisFrame) ToggleBow(); // Boog-toets (standaard B): boog tevoorschijn halen of wegdoen.
-        if (isDrawingPath) FollowMouseWithPath(); // Tijdens het tekenen volgt de route de muis.
+        Keyboard k = Keyboard.current; // Het toetsenbord.
+        if (k == null) return; // Geen toetsenbord aangesloten.
+
+        if (k[bowKey].wasPressedThisFrame) ToggleBow(); // Boog-toets (standaard B): boog tevoorschijn halen of wegdoen.
+
+        if (GameManager.Instance.State != GameManager.GameState.HeroesTurn) return; // Niet de beurt van de speler.
+        if (isAiming || heroes.Count == 0) return; // Aan het richten, of geen held meer.
+
+        // Unity kijkt naar de plaats van de toets op QWERTY: wKey = Z en aKey = Q op een AZERTY-toetsenbord.
+        if (k.upArrowKey.wasPressedThisFrame || k.wKey.wasPressedThisFrame) Step(Vector2.up); // Pijltje omhoog of Z.
+        else if (k.downArrowKey.wasPressedThisFrame || k.sKey.wasPressedThisFrame) Step(Vector2.down); // Pijltje omlaag of S.
+        else if (k.leftArrowKey.wasPressedThisFrame || k.aKey.wasPressedThisFrame) Step(Vector2.left); // Pijltje links of Q.
+        else if (k.rightArrowKey.wasPressedThisFrame || k.dKey.wasPressedThisFrame) Step(Vector2.right); // Pijltje rechts of D.
+
+        if (k.spaceKey.wasPressedThisFrame) FinishDrawingPath(); // Spatie: de held loopt de route.
     }
 
     // ---------------------------------------------------------------- Spawnen
@@ -96,7 +109,7 @@ public class UnitManager : MonoBehaviour
         MenuManager.instance.ShowSelectedHero(hero); // Toont zijn naam, of verbergt de info bij null.
     }
 
-    public void StartDrawingPath(BaseHero hero) // Begint een route te tekenen voor de aangeklikte held.
+    public void StartDrawingPath(BaseHero hero) // Begint een route te tekenen voor de held.
     {
         if (hero.isMoving) return; // Nog aan het lopen: geen nieuwe route.
         if (GameManager.Instance.State != GameManager.GameState.HeroesTurn) return; // Alleen tijdens de beurt van de speler.
@@ -107,30 +120,14 @@ public class UnitManager : MonoBehaviour
         isDrawingPath = true; // Vanaf nu wordt er getekend.
     }
 
-    private void FollowMouseWithPath() // Vult de route stap voor stap aan tot aan de tegel onder de muis, zodat er geen tegels overgeslagen worden.
+    private void Step(Vector2 direction) // Voegt één tegel toe aan de route in de gekozen richting.
     {
-        Vector2 mouseWorld = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue()); // Muispositie in de spelwereld.
-        Vector2 mouseTilePos = new Vector2(Mathf.Round(mouseWorld.x), Mathf.Round(mouseWorld.y)); // Afgerond, want tegels staan op hele getallen.
+        if (!isDrawingPath) StartDrawingPath(heroes[0]); // Eerste toets: begin een route.
+        if (!isDrawingPath) return; // Lukte niet, bijvoorbeeld omdat de held nog loopt.
 
-        for (int i = 0; i < 20; i++) // Maximaal 20 stappen per frame, zodat de lus nooit eindeloos doorgaat.
-        {
-            Vector2 lastPos = drawnPath[drawnPath.Count - 1].transform.position; // Positie van de laatste tegel van de route.
-            if (lastPos == mouseTilePos) break; // De route is bij de muis.
-
-            Vector2 difference = mouseTilePos - lastPos; // Hoe ver de muis nog weg is, in x en y.
-            Vector2 step; // Eén stap naar links, rechts, omhoog of omlaag.
-            if (Mathf.Abs(difference.x) >= Mathf.Abs(difference.y)) // Horizontaal verder weg?
-                step = new Vector2(Mathf.Sign(difference.x), 0); // Dan een stap naar links of rechts. Mathf.Sign geeft -1 of 1.
-            else
-                step = new Vector2(0, Mathf.Sign(difference.y)); // Anders een stap omhoog of omlaag.
-
-            Tile nextTile = GridManager.Instance.GetAtPosition(lastPos + step); // De tegel van die stap.
-            if (nextTile == null) break; // Buiten het speelveld.
-
-            int countBefore = drawnPath.Count; // Lengte van de route vóór deze stap.
-            AddTileToPath(nextTile); // Probeert de tegel toe te voegen (of haalt de laatste weg bij een stap terug).
-            if (drawnPath.Count == countBefore) break; // Niks veranderd (berg, buiten bereik, ...): stoppen.
-        }
+        Vector2 lastPos = drawnPath[drawnPath.Count - 1].transform.position; // Positie van de laatste tegel van de route.
+        Tile nextTile = GridManager.Instance.GetAtPosition(lastPos + direction); // De tegel ernaast.
+        if (nextTile != null) AddTileToPath(nextTile); // Bestaat die? Probeer hem toe te voegen (of doe een stap ongedaan).
     }
 
     public void AddTileToPath(Tile tile) // Voegt een tegel toe aan de route, als dat mag.
@@ -139,7 +136,7 @@ public class UnitManager : MonoBehaviour
 
         int last = drawnPath.Count - 1; // Index van de laatste tegel van de route.
 
-        if (last > 0 && tile == drawnPath[last - 1]) // Gaat de muis terug naar de vorige tegel?
+        if (last > 0 && tile == drawnPath[last - 1]) // Gaat de speler terug naar de vorige tegel?
         {
             drawnPath[last].SetOnPath(false); // Laatste tegel uitzetten...
             drawnPath.RemoveAt(last); // ...en uit de route halen (stap ongedaan maken).
@@ -157,7 +154,7 @@ public class UnitManager : MonoBehaviour
         tile.SetOnPath(true); // ...en laat hem oplichten.
     }
 
-    public void FinishDrawingPath() // Wordt uitgevoerd als de speler de muis loslaat: de held loopt de route.
+    public void FinishDrawingPath() // Wordt uitgevoerd als de speler op spatie drukt: de held loopt de route.
     {
         if (!isDrawingPath) return; // Er werd niet getekend.
         isDrawingPath = false; // Het tekenen is klaar.

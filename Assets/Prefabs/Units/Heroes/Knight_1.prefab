@@ -108,20 +108,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hero1
   unitName: Knight
-  occupiedTile: {fileID: 0}
   faction: 0
   maxHealth: 10
-  currentHealth: 0
   attackDamage: 3
   moveRange: 3
   moveSpeed: 4
-  isMoving: 0
   animator: {fileID: 0}
+  attackTrigger: AttackLeft
+  currentHealth: 0
+  occupiedTile: {fileID: 0}
+  isMoving: 0
   hasBow: 1
-  bowDamage: 4
-  bowRange: 4
-  bowObject: {fileID: 3329683103043162728}
+  bowDamage: 2
+  bowRange: 8
   maxArrows: 2
+  bowObject: {fileID: 3329683103043162728}
   arrowsLeft: 0
 --- !u!95 &2141121389184336003
 Animator:

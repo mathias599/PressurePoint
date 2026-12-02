@@ -408,7 +408,7 @@ MonoBehaviour:
   target: {fileID: 0}
   followEnemy: 0
   heightAboveUnit: 0.7
-  damageWithH: 1
+  damageWithH: 0
 --- !u!1 &568817115
 GameObject:
   m_ObjectHideFlags: 0

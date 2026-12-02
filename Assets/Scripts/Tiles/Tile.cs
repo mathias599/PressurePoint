@@ -70,38 +70,9 @@ public abstract class Tile : MonoBehaviour
         MenuManager.instance.ShowTileInfo(null); // Verbergt de tegelinfo.
     }
 
-    private void OnMouseDown() // Er wordt op deze tegel geklikt.
+    private void OnMouseDown() // Er wordt op deze tegel geklikt: alleen nog om te schieten.
     {
-        Debug.Log("Tile werd aangeklikt");
-
-        if (GameManager.Instance.State != GameManager.GameState.HeroesTurn) // Niet de beurt van de speler?
-        {
-            Debug.Log("Niet de heroes turn");
-            return;
-        }
-
-        if (UnitManager.instance.isAiming) // Aan het richten met de boog?
-        {
-            UnitManager.instance.TryShoot(this); // Dan schieten op deze tegel...
-            return; // ...en geen route tekenen.
-        }
-
-        if (occupiedUnit == null) return; // Lege tegel: niks te doen.
-
-        Debug.Log("Tile is niet leeg");
-        if (occupiedUnit.faction == Faction.Hero) // Een held?
-        {
-            Debug.Log("Hero aangeklikt");
-            UnitManager.instance.StartDrawingPath((BaseHero)occupiedUnit); // Selecteert de held en begint een route te tekenen.
-        }
-        else // Een vijand. Schade doe je door er met de held doorheen te lopen of te schieten.
-        {
-            Debug.Log("Tegenstander op tile");
-        }
-    }
-
-    private void OnMouseUp() // De muis wordt losgelaten na een klik op deze tegel.
-    {
-        UnitManager.instance.FinishDrawingPath(); // De held loopt de getekende route.
+        if (GameManager.Instance.State != GameManager.GameState.HeroesTurn) return; // Niet de beurt van de speler.
+        if (UnitManager.instance.isAiming) UnitManager.instance.TryShoot(this); // Schiet op deze tegel.
     }
 }

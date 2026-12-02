@@ -112,7 +112,7 @@ MonoBehaviour:
   moveRange: 3
   moveSpeed: 4
   animator: {fileID: 0}
-  attackTrigger: AttackLeft
+  attackTrigger: 
   currentHealth: 0
   occupiedTile: {fileID: 0}
   isMoving: 0
