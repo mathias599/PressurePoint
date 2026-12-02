@@ -13,7 +13,10 @@ public class MainMenu : MonoBehaviour // Regelt de knoppen van het menuscherm.
 
     public void QuitGame() // AFSLUITEN: sluit het spel af.
     {
-        Debug.Log("Afsluiten"); // In de editor zie je alleen dit bericht.
-        Application.Quit(); // Werkt alleen in een build.
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false; // In Unity: stopt de Play-modus.
+#else
+        Application.Quit(); // In het echte spel (.exe): sluit het spel af.
+#endif
     }
 }
